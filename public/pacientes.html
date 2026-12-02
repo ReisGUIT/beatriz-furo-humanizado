@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Pacientes — Furo Humanizado</title>
+<link rel="stylesheet" href="assets/css/styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar"></aside>
+    <main class="main-content">
+      <div class="topbar-admin">
+        <h1>Pacientes</h1>
+        <div class="user-pill" id="user-pill"></div>
+      </div>
+
+      <div class="card">
+        <div class="section-title">
+          <input type="search" id="search-input" placeholder="Buscar por nome, telefone ou documento" style="max-width:320px;" />
+          <button class="btn btn-primary" id="new-patient-btn">+ Nova paciente</button>
+        </div>
+        <div id="patients-table"></div>
+      </div>
+    </main>
+  </div>
+
+  <div class="modal-backdrop hidden" id="patient-modal-backdrop">
+    <div class="modal" style="position:relative;">
+      <button class="btn btn-ghost btn-sm modal-close" id="modal-close-btn">✕</button>
+      <h2 id="modal-title">Nova paciente</h2>
+      <div id="modal-alert"></div>
+      <form id="patient-form">
+        <input type="hidden" id="patient-id" />
+        <div class="field">
+          <label for="p-name">Nome completo</label>
+          <input type="text" id="p-name" required />
+        </div>
+        <div class="field-row">
+          <div class="field">
+            <label for="p-phone">Telefone</label>
+            <input type="tel" id="p-phone" required />
+          </div>
+          <div class="field">
+            <label for="p-email">E-mail</label>
+            <input type="email" id="p-email" />
+          </div>
+        </div>
+        <div class="field-row">
+          <div class="field">
+            <label for="p-birthdate">Data de nascimento</label>
+            <input type="date" id="p-birthdate" />
+          </div>
+          <div class="field">
+            <label for="p-document">Documento (CPF/RG)</label>
+            <input type="text" id="p-document" />
+          </div>
+        </div>
+        <div class="field">
+          <label for="p-allergies">Alergias / contraindicações</label>
+          <textarea id="p-allergies"></textarea>
+        </div>
+        <div class="field">
+          <label for="p-notes">Observações</label>
+          <textarea id="p-notes"></textarea>
+        </div>
+        <div id="access-code-box" class="alert alert-info hidden"></div>
+        <button type="submit" class="btn btn-primary btn-block">Salvar</button>
+      </form>
+
+      <div id="history-section" class="hidden">
+        <h3 style="margin-top:22px;">Histórico de atendimentos</h3>
+        <div id="patient-history"></div>
+      </div>
+    </div>
+  </div>
+
+<script src="assets/js/api.js"></script>
+<script src="assets/js/nav.js"></script>
+<script src="assets/js/pacientes.js"></script>
+</body>
+</html>

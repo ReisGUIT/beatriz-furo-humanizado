@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>DRE — Furo Humanizado</title>
+<link rel="stylesheet" href="assets/css/styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar no-print" id="sidebar"></aside>
+    <main class="main-content">
+      <div class="topbar-admin no-print">
+        <h1>DRE — Demonstração de Resultado</h1>
+        <div class="user-pill" id="user-pill"></div>
+      </div>
+
+      <div class="card no-print">
+        <div class="field-row" style="margin:0;">
+          <div class="field" style="margin:0; max-width:160px;">
+            <label for="sel-year">Ano</label>
+            <input type="number" id="sel-year" />
+          </div>
+          <div class="field" style="margin:0; max-width:200px;">
+            <label for="sel-month">Mês</label>
+            <select id="sel-month"></select>
+          </div>
+        </div>
+      </div>
+
+      <div class="card" id="dre-print-area">
+        <div class="section-title">
+          <h2 id="dre-title">DRE</h2>
+          <button class="btn btn-outline btn-sm no-print" onclick="window.print()">🖨️ Imprimir / Salvar PDF</button>
+        </div>
+        <div id="dre-alert"></div>
+        <form id="dre-form">
+          <div class="field-row">
+            <div class="field">
+              <label for="d-revenue">Receita total (R$)</label>
+              <input type="text" id="d-revenue" placeholder="0,00" />
+              <p class="hint no-print">Sugestão calculada a partir dos atendimentos concluídos: <span id="suggested-revenue"></span></p>
+            </div>
+            <div class="field">
+              <label for="d-variable">Custos variáveis (R$)</label>
+              <input type="text" id="d-variable" placeholder="0,00" />
+              <p class="hint">Joias, agulhas, insumos por atendimento</p>
+            </div>
+            <div class="field">
+              <label for="d-fixed">Despesas fixas (R$)</label>
+              <input type="text" id="d-fixed" placeholder="0,00" />
+              <p class="hint">Aluguel, contas, materiais de biossegurança</p>
+            </div>
+          </div>
+          <div class="field">
+            <label for="d-notes">Observações</label>
+            <textarea id="d-notes" class="no-print"></textarea>
+          </div>
+
+          <div class="card" style="background:var(--color-primary-light); box-shadow:none;">
+            <div class="field-row">
+              <div class="field" style="margin:0;"><span class="stat-label">Receita</span><div class="stat-value" id="r-revenue" style="font-size:20px;">—</div></div>
+              <div class="field" style="margin:0;"><span class="stat-label">Custos + despesas</span><div class="stat-value" id="r-costs" style="font-size:20px;">—</div></div>
+              <div class="field" style="margin:0;"><span class="stat-label">Resultado líquido</span><div class="stat-value" id="r-net" style="font-size:20px;">—</div></div>
+              <div class="field" style="margin:0;"><span class="stat-label">Margem líquida</span><div class="stat-value" id="r-margin" style="font-size:20px;">—</div></div>
+            </div>
+          </div>
+
+          <button type="submit" class="btn btn-primary no-print" style="margin-top:14px;">Salvar DRE do mês</button>
+        </form>
+      </div>
+
+      <div class="card no-print">
+        <h2>Histórico</h2>
+        <div id="dre-history"></div>
+      </div>
+    </main>
+  </div>
+
+<script src="assets/js/api.js"></script>
+<script src="assets/js/nav.js"></script>
+<script src="assets/js/dre.js"></script>
+</body>
+</html>

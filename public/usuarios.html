@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Usuários — Furo Humanizado</title>
+<link rel="stylesheet" href="assets/css/styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar"></aside>
+    <main class="main-content">
+      <div class="topbar-admin">
+        <h1>Usuários do sistema</h1>
+        <div class="user-pill" id="user-pill"></div>
+      </div>
+
+      <div class="card">
+        <div class="section-title">
+          <h2>Equipe</h2>
+          <button class="btn btn-primary" id="new-user-btn">+ Novo usuário</button>
+        </div>
+        <div id="users-table"></div>
+      </div>
+    </main>
+  </div>
+
+  <div class="modal-backdrop hidden" id="user-modal-backdrop">
+    <div class="modal" style="position:relative;">
+      <button class="btn btn-ghost btn-sm modal-close" id="modal-close-btn">✕</button>
+      <h2>Novo usuário</h2>
+      <div id="modal-alert"></div>
+      <form id="user-form">
+        <div class="field">
+          <label for="u-name">Nome</label>
+          <input type="text" id="u-name" required />
+        </div>
+        <div class="field">
+          <label for="u-email">E-mail de acesso</label>
+          <input type="email" id="u-email" required />
+        </div>
+        <div class="field">
+          <label for="u-password">Senha provisória</label>
+          <input type="text" id="u-password" required minlength="6" />
+          <p class="hint">Combine com a pessoa trocar a senha em "Minha conta" no primeiro acesso.</p>
+        </div>
+        <div class="field">
+          <label for="u-role">Perfil de acesso</label>
+          <select id="u-role">
+            <option value="assistant">Auxiliar (sem acesso a DRE, usuários e portfólio)</option>
+            <option value="admin">Administradora (acesso completo)</option>
+          </select>
+        </div>
+        <button type="submit" class="btn btn-primary btn-block">Criar usuário</button>
+      </form>
+    </div>
+  </div>
+
+<script src="assets/js/api.js"></script>
+<script src="assets/js/nav.js"></script>
+<script src="assets/js/usuarios.js"></script>
+</body>
+</html>

@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Agendamentos — Furo Humanizado</title>
+<link rel="stylesheet" href="assets/css/styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar"></aside>
+    <main class="main-content">
+      <div class="topbar-admin">
+        <h1>Agendamentos</h1>
+        <div class="user-pill" id="user-pill"></div>
+      </div>
+
+      <div class="card">
+        <div class="section-title">
+          <div class="field-row" style="margin:0;">
+            <div class="field" style="margin:0;">
+              <label>De</label>
+              <input type="date" id="filter-from" />
+            </div>
+            <div class="field" style="margin:0;">
+              <label>Até</label>
+              <input type="date" id="filter-to" />
+            </div>
+            <div class="field" style="margin:0;">
+              <label>Status</label>
+              <select id="filter-status">
+                <option value="">Todos</option>
+                <option value="solicitado">Solicitado</option>
+                <option value="confirmado">Confirmado</option>
+                <option value="concluido">Concluído</option>
+                <option value="cancelado">Cancelado</option>
+              </select>
+            </div>
+          </div>
+          <button class="btn btn-primary" id="new-appointment-btn">+ Novo agendamento</button>
+        </div>
+        <div id="appointments-table"></div>
+      </div>
+    </main>
+  </div>
+
+  <div class="modal-backdrop hidden" id="appointment-modal-backdrop">
+    <div class="modal" style="position:relative;">
+      <button class="btn btn-ghost btn-sm modal-close" id="modal-close-btn">✕</button>
+      <h2>Novo agendamento</h2>
+      <div id="modal-alert"></div>
+      <form id="appointment-form">
+        <div class="field">
+          <label for="a-service">Serviço</label>
+          <select id="a-service" required></select>
+        </div>
+        <div class="field-row">
+          <div class="field">
+            <label for="a-date">Data</label>
+            <input type="date" id="a-date" required />
+          </div>
+          <div class="field">
+            <label for="a-time">Hora</label>
+            <input type="time" id="a-time" required />
+          </div>
+        </div>
+        <div class="field-row">
+          <div class="field">
+            <label for="a-name">Nome da paciente</label>
+            <input type="text" id="a-name" required />
+          </div>
+          <div class="field">
+            <label for="a-phone">Telefone</label>
+            <input type="tel" id="a-phone" required />
+          </div>
+        </div>
+        <p class="hint">Se o telefone já existir no cadastro, o agendamento é vinculado à paciente existente.</p>
+        <div class="field">
+          <label for="a-notes">Observações</label>
+          <textarea id="a-notes"></textarea>
+        </div>
+        <div class="field">
+          <label for="a-consent">Nome completo para assinatura do consentimento (preenchido com a paciente presente)</label>
+          <input type="text" id="a-consent" required />
+        </div>
+        <button type="submit" class="btn btn-primary btn-block">Criar agendamento</button>
+      </form>
+    </div>
+  </div>
+
+<script src="assets/js/api.js"></script>
+<script src="assets/js/nav.js"></script>
+<script src="assets/js/agendamentos.js"></script>
+</body>
+</html>

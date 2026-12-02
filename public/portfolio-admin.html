@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Portfólio — Furo Humanizado</title>
+<link rel="stylesheet" href="assets/css/styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar"></aside>
+    <main class="main-content">
+      <div class="topbar-admin">
+        <h1>Portfólio de serviços</h1>
+        <div class="user-pill" id="user-pill"></div>
+      </div>
+
+      <div class="card">
+        <div class="section-title">
+          <h2>Serviços publicados</h2>
+          <button class="btn btn-primary" id="new-service-btn">+ Novo serviço</button>
+        </div>
+        <div id="services-table"></div>
+      </div>
+    </main>
+  </div>
+
+  <div class="modal-backdrop hidden" id="service-modal-backdrop">
+    <div class="modal" style="position:relative;">
+      <button class="btn btn-ghost btn-sm modal-close" id="modal-close-btn">✕</button>
+      <h2 id="modal-title">Novo serviço</h2>
+      <div id="modal-alert"></div>
+      <form id="service-form">
+        <input type="hidden" id="s-id" />
+        <div class="field-row">
+          <div class="field">
+            <label for="s-name">Nome</label>
+            <input type="text" id="s-name" required />
+          </div>
+          <div class="field">
+            <label for="s-category">Categoria</label>
+            <input type="text" id="s-category" required placeholder="Orelha, Nariz, Corpo…" />
+          </div>
+        </div>
+        <div class="field">
+          <label for="s-description">Descrição (aparece no portfólio público)</label>
+          <textarea id="s-description"></textarea>
+        </div>
+        <div class="field-row">
+          <div class="field">
+            <label for="s-duration">Duração (min)</label>
+            <input type="number" id="s-duration" min="5" />
+          </div>
+          <div class="field">
+            <label for="s-price">Preço (R$)</label>
+            <input type="text" id="s-price" placeholder="0,00" />
+          </div>
+        </div>
+        <div class="field">
+          <label for="s-healing">Tempo de cicatrização</label>
+          <input type="text" id="s-healing" placeholder="Ex: 6 a 8 semanas" />
+        </div>
+        <div class="field">
+          <label for="s-care">Cuidados pós-procedimento</label>
+          <textarea id="s-care"></textarea>
+        </div>
+        <div class="checkbox-field">
+          <input type="checkbox" id="s-active" checked />
+          <label for="s-active">Serviço ativo (aparece no portfólio público)</label>
+        </div>
+        <button type="submit" class="btn btn-primary btn-block" style="margin-top:10px;">Salvar</button>
+      </form>
+    </div>
+  </div>
+
+<script src="assets/js/api.js"></script>
+<script src="assets/js/nav.js"></script>
+<script src="assets/js/portfolio-admin.js"></script>
+</body>
+</html>

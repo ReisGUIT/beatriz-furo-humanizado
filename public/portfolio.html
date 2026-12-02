@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Furo Humanizado — Portfólio de serviços</title>
+<link rel="stylesheet" href="assets/css/styles.css" />
+</head>
+<body>
+
+  <div class="topbar">
+    <a class="brand" href="portfolio.html">
+      <svg class="leaf" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 20c6-1 9-4 10-10 .5-3 2-5 6-6-1 4-3 5.5-6 6-6 1-9 4-10 10Z"/></svg>
+      Furo Humanizado
+    </a>
+    <nav>
+      <a href="portfolio.html" class="active">Serviços</a>
+      <a href="cliente.html">Minha área</a>
+      <a href="login.html">Equipe</a>
+    </nav>
+  </div>
+
+  <section class="hero">
+    <h1>Furo humanizado, com cuidado de enfermagem</h1>
+    <p>Procedimentos de piercing realizados por enfermeira, com biossegurança, acolhimento e orientação completa antes, durante e depois do seu furo.</p>
+    <div class="hero-actions">
+      <a href="agendar.html" class="btn btn-primary">Agendar meu horário</a>
+      <a href="cliente.html" class="btn btn-outline">Já sou paciente</a>
+    </div>
+  </section>
+
+  <div class="page">
+    <div class="section-title">
+      <h2>Nossos serviços</h2>
+    </div>
+    <div id="services-loading" class="empty-state">Carregando serviços…</div>
+    <div id="service-grid" class="service-grid"></div>
+
+    <div class="section-title" style="margin-top:48px;">
+      <h2>O que as pacientes dizem</h2>
+      <a href="avaliar.html" class="btn btn-ghost btn-sm">Deixar uma avaliação</a>
+    </div>
+    <div id="reviews-empty" class="empty-state hidden">Ainda não há avaliações publicadas.</div>
+    <div id="review-grid" class="review-grid"></div>
+  </div>
+
+  <footer class="site-footer">
+    Furo Humanizado · Agendamentos sujeitos à avaliação prévia · Procedimento realizado por profissional de enfermagem
+  </footer>
+
+<script src="assets/js/api.js"></script>
+<script src="assets/js/portfolio.js"></script>
+</body>
+</html>

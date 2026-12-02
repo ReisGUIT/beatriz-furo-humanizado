@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Deixar avaliação — Furo Humanizado</title>
+<link rel="stylesheet" href="assets/css/styles.css" />
+</head>
+<body>
+
+  <div class="topbar">
+    <a class="brand" href="portfolio.html">
+      <svg class="leaf" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 20c6-1 9-4 10-10 .5-3 2-5 6-6-1 4-3 5.5-6 6-6 1-9 4-10 10Z"/></svg>
+      Furo Humanizado
+    </a>
+    <nav>
+      <a href="portfolio.html">Serviços</a>
+      <a href="cliente.html">Minha área</a>
+    </nav>
+  </div>
+
+  <div class="page page-narrow">
+    <div class="card">
+      <h2>Conte como foi sua experiência</h2>
+      <p class="muted small">Sua avaliação passa por uma checagem rápida da equipe antes de aparecer no portfólio.</p>
+
+      <div id="form-alert"></div>
+
+      <form id="review-form">
+        <div class="field">
+          <label for="service_id">Qual serviço você fez? (opcional)</label>
+          <select id="service_id"><option value="">Não informar</option></select>
+        </div>
+        <div class="field">
+          <label for="rating">Sua nota</label>
+          <select id="rating" required>
+            <option value="5">★★★★★ — Excelente</option>
+            <option value="4">★★★★☆ — Muito bom</option>
+            <option value="3">★★★☆☆ — Bom</option>
+            <option value="2">★★☆☆☆ — Regular</option>
+            <option value="1">★☆☆☆☆ — Ruim</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="name">Seu nome (ou como quer aparecer)</label>
+          <input type="text" id="name" required />
+        </div>
+        <div class="field">
+          <label for="comment">Seu comentário</label>
+          <textarea id="comment"></textarea>
+        </div>
+        <button type="submit" class="btn btn-primary btn-block">Enviar avaliação</button>
+      </form>
+
+      <div id="success-box" class="hidden alert alert-success">
+        Obrigada por avaliar! Assim que a equipe revisar, sua avaliação aparece no portfólio.
+      </div>
+    </div>
+  </div>
+
+<script src="assets/js/api.js"></script>
+<script src="assets/js/avaliar.js"></script>
+</body>
+</html>

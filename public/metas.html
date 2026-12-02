@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Metas — Furo Humanizado</title>
+<link rel="stylesheet" href="assets/css/styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar"></aside>
+    <main class="main-content">
+      <div class="topbar-admin">
+        <h1>Metas</h1>
+        <div class="user-pill" id="user-pill"></div>
+      </div>
+
+      <div class="card">
+        <div class="field-row" style="margin:0 0 6px;">
+          <div class="field" style="margin:0; max-width:160px;">
+            <label for="sel-year">Ano</label>
+            <input type="number" id="sel-year" />
+          </div>
+          <div class="field" style="margin:0; max-width:200px;">
+            <label for="sel-month">Mês</label>
+            <select id="sel-month"></select>
+          </div>
+        </div>
+      </div>
+
+      <div class="card" id="goal-form-card">
+        <h2>Metas do mês (definidas pela administradora)</h2>
+        <div id="goal-alert"></div>
+        <form id="goal-form">
+          <div class="field-row">
+            <div class="field">
+              <label for="g-revenue">Meta de faturamento (R$)</label>
+              <input type="text" id="g-revenue" placeholder="0,00" />
+            </div>
+            <div class="field">
+              <label for="g-appointments">Meta de atendimentos</label>
+              <input type="number" id="g-appointments" min="0" />
+            </div>
+            <div class="field">
+              <label for="g-clients">Meta de novas pacientes</label>
+              <input type="number" id="g-clients" min="0" />
+            </div>
+          </div>
+          <button type="submit" class="btn btn-primary" id="goal-submit">Salvar metas</button>
+        </form>
+      </div>
+
+      <div class="card">
+        <h2>Meta × realizado</h2>
+        <div id="progress-area"></div>
+      </div>
+    </main>
+  </div>
+
+<script src="assets/js/api.js"></script>
+<script src="assets/js/nav.js"></script>
+<script src="assets/js/metas.js"></script>
+</body>
+</html>

@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Minha área — Furo Humanizado</title>
+<link rel="stylesheet" href="assets/css/styles.css" />
+</head>
+<body>
+
+  <div class="topbar">
+    <a class="brand" href="portfolio.html">
+      <svg class="leaf" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 20c6-1 9-4 10-10 .5-3 2-5 6-6-1 4-3 5.5-6 6-6 1-9 4-10 10Z"/></svg>
+      Furo Humanizado
+    </a>
+    <nav>
+      <a href="portfolio.html">Serviços</a>
+      <a href="cliente.html" class="active">Minha área</a>
+      <a href="login.html">Equipe</a>
+    </nav>
+  </div>
+
+  <div class="page page-narrow">
+    <div class="card" id="lookup-card">
+      <h2>Minha área</h2>
+      <p class="muted small">Informe o telefone usado no agendamento e o código de acesso que você recebeu.</p>
+      <div id="form-alert"></div>
+      <form id="lookup-form">
+        <div class="field">
+          <label for="phone">Telefone / WhatsApp</label>
+          <input type="tel" id="phone" required />
+        </div>
+        <div class="field">
+          <label for="access_code">Código de acesso</label>
+          <input type="text" id="access_code" required />
+        </div>
+        <button type="submit" class="btn btn-primary btn-block">Entrar</button>
+      </form>
+    </div>
+
+    <div id="result-area" class="hidden">
+      <div class="card">
+        <div class="section-title">
+          <h2 id="patient-greeting"></h2>
+          <button class="btn btn-ghost btn-sm" id="exit-btn">Sair</button>
+        </div>
+        <a href="agendar.html" class="btn btn-accent">Agendar nova avaliação / retorno</a>
+      </div>
+      <div class="card">
+        <h3>Meu histórico</h3>
+        <div id="history-list"></div>
+      </div>
+    </div>
+  </div>
+
+<script src="assets/js/api.js"></script>
+<script src="assets/js/cliente.js"></script>
+</body>
+</html>

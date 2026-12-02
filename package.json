@@ -1,0 +1,17 @@
+{
+  "name": "furo-humanizado-app",
+  "private": true,
+  "version": "1.0.0",
+  "description": "App de gestao para servico de furo humanizado (agendamento, metas, DRE e portfolio) hospedado no Cloudflare Pages + D1.",
+  "scripts": {
+    "dev": "wrangler pages dev public --d1=DB",
+    "deploy": "wrangler pages deploy public",
+    "db:schema": "wrangler d1 execute furo_humanizado_db --file=./schema.sql",
+    "db:seed": "wrangler d1 execute furo_humanizado_db --file=./seed.sql",
+    "db:schema:remote": "wrangler d1 execute furo_humanizado_db --remote --file=./schema.sql",
+    "db:seed:remote": "wrangler d1 execute furo_humanizado_db --remote --file=./seed.sql"
+  },
+  "devDependencies": {
+    "wrangler": "^3.90.0"
+  }
+}

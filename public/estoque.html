@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Estoque — Furo Humanizado</title>
+<link rel="stylesheet" href="assets/css/styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar"></aside>
+    <main class="main-content">
+      <div class="topbar-admin">
+        <h1>Estoque de materiais</h1>
+        <div class="user-pill" id="user-pill"></div>
+      </div>
+
+      <div class="card">
+        <div class="section-title">
+          <h2>Itens</h2>
+          <button class="btn btn-primary" id="new-item-btn">+ Novo item</button>
+        </div>
+        <div id="inventory-table"></div>
+      </div>
+    </main>
+  </div>
+
+  <div class="modal-backdrop hidden" id="item-modal-backdrop">
+    <div class="modal" style="position:relative;">
+      <button class="btn btn-ghost btn-sm modal-close" id="modal-close-btn">✕</button>
+      <h2 id="modal-title">Novo item</h2>
+      <div id="modal-alert"></div>
+      <form id="item-form">
+        <input type="hidden" id="item-id" />
+        <div class="field">
+          <label for="i-name">Nome do item</label>
+          <input type="text" id="i-name" required />
+        </div>
+        <div class="field">
+          <label for="i-category">Categoria</label>
+          <input type="text" id="i-category" placeholder="Ex: Descartáveis, Joias, Antissépticos" />
+        </div>
+        <div class="field-row">
+          <div class="field">
+            <label for="i-quantity">Quantidade atual</label>
+            <input type="number" id="i-quantity" min="0" required />
+          </div>
+          <div class="field">
+            <label for="i-min">Quantidade mínima</label>
+            <input type="number" id="i-min" min="0" required />
+          </div>
+          <div class="field">
+            <label for="i-unit">Unidade</label>
+            <input type="text" id="i-unit" placeholder="un, caixa, frasco…" />
+          </div>
+        </div>
+        <button type="submit" class="btn btn-primary btn-block">Salvar</button>
+      </form>
+    </div>
+  </div>
+
+<script src="assets/js/api.js"></script>
+<script src="assets/js/nav.js"></script>
+<script src="assets/js/estoque.js"></script>
+</body>
+</html>

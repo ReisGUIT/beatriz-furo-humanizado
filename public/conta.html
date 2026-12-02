@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Minha conta — Furo Humanizado</title>
+<link rel="stylesheet" href="assets/css/styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar"></aside>
+    <main class="main-content">
+      <div class="topbar-admin">
+        <h1>Minha conta</h1>
+        <div class="user-pill" id="user-pill"></div>
+      </div>
+
+      <div class="card page-narrow">
+        <h2>Trocar senha</h2>
+        <div id="form-alert"></div>
+        <form id="password-form">
+          <div class="field">
+            <label for="current-password">Senha atual</label>
+            <input type="password" id="current-password" required />
+          </div>
+          <div class="field">
+            <label for="new-password">Nova senha</label>
+            <input type="password" id="new-password" required minlength="6" />
+          </div>
+          <button type="submit" class="btn btn-primary">Salvar nova senha</button>
+        </form>
+      </div>
+    </main>
+  </div>
+
+<script src="assets/js/api.js"></script>
+<script src="assets/js/nav.js"></script>
+<script src="assets/js/conta.js"></script>
+</body>
+</html>
