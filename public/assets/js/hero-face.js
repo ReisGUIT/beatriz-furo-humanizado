@@ -12,8 +12,12 @@
 //    posiciona mira, joia, linha e etiqueta de cada piercing.
 // 3. Tudo é determinístico pela posição do scroll: rolar de volta
 //    "desfaz" a animação.
-// Sem JS, com reduce-motion ou se o vídeo falhar, a seção vira uma
-// composição estática (giro já completo, todos os piercings no lugar).
+// No celular, no Safari/iPhone e com economia de dados, em vez do vídeo
+// são usados os 116 quadros já prontos em /assets/hero/ (WebP, ~1,8 MB),
+// que não dependem de autoplay, CORS nem do modo de pouca energia do iOS.
+// O mesmo vale se o vídeo falhar no computador.
+// Só sem JS ou se nem os quadros carregarem a seção vira uma composição
+// estática (giro já completo, todos os piercings no lugar).
 
 (function () {
   var DATA = window.HERO_POINTS;
@@ -32,6 +36,12 @@
   var isSmall = window.matchMedia && window.matchMedia('(max-width: 959px)').matches;
   var conn = navigator.connection || navigator.mozConnection || navigator.webkitConnection;
   var saveData = !!(conn && (conn.saveData || /^(slow-2g|2g)$/.test(conn.effectiveType || '')));
+  var ua = navigator.userAgent || '';
+  var isAppleWebKit = /iPad|iPhone|iPod/.test(ua) ||
+    (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1) ||
+    /^((?!chrome|chromium|android|crios|fxios|edg).)*safari/i.test(ua);
+  var useFrames = isSmall || saveData || isAppleWebKit;
+  var FRAMES_URL = '/assets/hero/f';
 
   var N = DATA.frames;
   var LAST = N - 1;
@@ -286,9 +296,9 @@
       bitmaps.delete(i); bitmaps.set(i, bm); // LRU: volta pro fim
       return bm;
     }
-    if (blobs[i] && !decoding[i] && typeof createImageBitmap === 'function') {
+    if (blobs[i] && !decoding[i]) {
       decoding[i] = true;
-      createImageBitmap(blobs[i]).then(function (bm) {
+      decodeBlob(blobs[i]).then(function (bm) {
         decoding[i] = false;
         bitmaps.set(i, bm);
         while (bitmaps.size > 18) {
@@ -302,6 +312,23 @@
       }, function () { decoding[i] = false; });
     }
     return null;
+  }
+
+  function decodeImage(blob) {
+    return new Promise(function (resolve, reject) {
+      var url = URL.createObjectURL(blob);
+      var img = new Image();
+      img.onload = function () { URL.revokeObjectURL(url); resolve(img); };
+      img.onerror = function (e) { URL.revokeObjectURL(url); reject(e); };
+      img.src = url;
+    });
+  }
+
+  function decodeBlob(blob) {
+    if (typeof createImageBitmap === 'function') {
+      return createImageBitmap(blob).catch(function () { return decodeImage(blob); });
+    }
+    return decodeImage(blob);
   }
 
   function drawFrame(i) {
@@ -365,6 +392,45 @@
     section.classList.add('is-ready');
   }
 
+  // ---------- quadros prontos (celular / Safari) ----------
+  function fetchFrame(i) {
+    var url = FRAMES_URL + String(i).padStart(3, '0') + '.webp';
+    return fetch(url, { cache: 'force-cache' }).then(function (r) {
+      if (!r.ok) throw new Error('frame ' + i);
+      return r.blob();
+    }).then(function (b) {
+      blobs[i] = b;
+      if (Math.abs(i - Math.round(fCur)) < 4) { needsDraw = true; requestFrame(); }
+    });
+  }
+
+  function loadAllFrames() {
+    var order = extractionOrder().filter(function (i) { return !blobs[i]; });
+    var next = 0, failed = 0;
+    function worker() {
+      if (next >= order.length) return Promise.resolve();
+      var i = order[next++];
+      return fetchFrame(i).catch(function () { failed++; }).then(worker);
+    }
+    var pool = [];
+    for (var k = 0; k < 6; k++) pool.push(worker());
+    return Promise.all(pool).then(function () {
+      section.classList.add('is-ready');
+      return failed;
+    });
+  }
+
+  async function startFrames() {
+    mode = 'scroll';
+    section.classList.remove('is-static', 'is-fallback');
+    await fetchFrame(0);
+    section.classList.add('is-loaded');
+    needsDraw = true;
+    window.addEventListener('scroll', onScroll, { passive: true });
+    onScroll();
+    loadAllFrames();
+  }
+
   // ---------- layout ----------
   function resize() {
     var r = stage.getBoundingClientRect();
@@ -409,7 +475,7 @@
       return;
     }
     var diff = fTarget - fCur;
-    fCur = Math.abs(diff) < 0.02 ? fTarget : fCur + diff * 0.2;
+    fCur = (prefersReduced || Math.abs(diff) < 0.02) ? fTarget : fCur + diff * 0.2;
     var i = Math.round(fCur);
     if (blobs.some(Boolean) && (i !== lastDrawn || needsDraw)) { drawFrame(i); needsDraw = false; }
     updateOverlay(fCur, false);
@@ -428,35 +494,32 @@
     resize();
     window.addEventListener('resize', function () { resize(); onScroll(); });
 
-    var src = (isSmall || saveData) ? DATA.src.sd : DATA.src.hd;
-
-    if (prefersReduced || saveData) {
-      // estático: um único quadro, todos os piercings já no lugar
-      try {
-        await loadVideo(src);
-        await seek(frameTime(STATIC_FRAME));
-        await captureCurrent(STATIC_FRAME);
-        video.removeAttribute('src');
-        section.classList.add('is-loaded', 'is-ready');
-        setStatic();
-      } catch (e) { fallback(); }
+    // Celular, iPhone/Safari ou economia de dados: quadros prontos.
+    // A rolagem controla o giro mesmo com "reduzir movimento" (sem inércia),
+    // porque a animação só anda quando a própria pessoa rola.
+    if (useFrames) {
+      try { await startFrames(); } catch (e) { fallback(); }
       return;
     }
 
     try {
-      await loadVideo(src);
+      await loadVideo(DATA.src.hd);
       await seek(frameTime(0));
       drawFromVideo();
       section.classList.add('is-loaded');
       await captureCurrent(0);
     } catch (e) {
-      fallback();
+      // vídeo indisponível neste navegador: usa os quadros prontos
+      try { if (video) { video.removeAttribute('src'); } await startFrames(); } catch (e2) { fallback(); }
       return;
     }
 
     window.addEventListener('scroll', onScroll, { passive: true });
     onScroll();
-    extractAll().catch(function () { /* fica com os quadros que já tiver */ });
+    extractAll().catch(function () {
+      // se a extração travar no meio, completa com os quadros prontos
+      loadAllFrames();
+    });
   }
 
   function fallback() {
