@@ -4,7 +4,7 @@
   // Mapeadas por nome de serviço, com fallback por categoria.
   var IMAGE_BY_NAME = {
     'Lóbulo': 'photo-1749027886921-606b713795a1',
-    'Hélix': 'photo-1677913841864-bc638310381a',
+    'Hélix': 'photo-1560577938-a5ed9b19fe12',
     'Cartilagem (Tragus/Daith)': 'photo-1723986071829-42d53407ae38',
     'Nostril': 'photo-1710301443142-b9a3883a8b59',
     'Septo': 'photo-1603323226047-df6de54ddc13',

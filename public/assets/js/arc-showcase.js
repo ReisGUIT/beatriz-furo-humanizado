@@ -8,7 +8,7 @@
 (function () {
   var RESULTS = [
     { name: 'Lóbulo', id: 'photo-1749027886921-606b713795a1' },
-    { name: 'Hélix', id: 'photo-1677913841864-bc638310381a' },
+    { name: 'Hélix', id: 'photo-1560577938-a5ed9b19fe12' },
     { name: 'Cartilagem', id: 'photo-1723986071829-42d53407ae38' },
     { name: 'Nostril', id: 'photo-1710301443142-b9a3883a8b59' },
     { name: 'Septo', id: 'photo-1603323226047-df6de54ddc13' },
