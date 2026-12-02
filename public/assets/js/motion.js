@@ -72,6 +72,39 @@
     });
   }
 
+  // Cenário de fundo (.bg-scene, páginas públicas): os blobs já se movem
+  // sozinhos via @keyframes no CSS; aqui só adicionamos uma leve resposta
+  // ao mouse (desktop) e ao scroll, aplicada ao contêiner como um todo, pra
+  // não brigar com as animações de transform de cada blob individualmente.
+  function initBgScene() {
+    if (prefersReduced) return;
+    var scene = document.querySelector('.bg-scene');
+    if (!scene || !scene.children.length) return;
+
+    var hasFinePointer = window.matchMedia &&
+      window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+    var mx = 0, my = 0, ticking = false;
+
+    function apply() {
+      var scrollY = window.scrollY || window.pageYOffset || 0;
+      var sy = Math.min(scrollY * 0.04, 40) * -1;
+      scene.style.transform = 'translate3d(' + mx.toFixed(1) + 'px, ' + (my + sy).toFixed(1) + 'px, 0)';
+      ticking = false;
+    }
+    function requestTick() {
+      if (!ticking) { ticking = true; requestAnimationFrame(apply); }
+    }
+
+    if (hasFinePointer) {
+      window.addEventListener('pointermove', function (e) {
+        mx = (e.clientX / window.innerWidth - 0.5) * 36;
+        my = (e.clientY / window.innerHeight - 0.5) * 24;
+        requestTick();
+      }, { passive: true });
+    }
+    window.addEventListener('scroll', requestTick, { passive: true });
+  }
+
   function initStickyCta() {
     var bar = document.querySelector('.sticky-cta');
     var hero = document.querySelector('.hero');
@@ -101,6 +134,7 @@
     applyStagger();
     initObserver();
     initStickyCta();
+    initBgScene();
   }
 
   // Expose a tiny API so page scripts can re-scan after injecting content

@@ -47,6 +47,24 @@
 
 * { box-sizing: border-box; }
 
+/* ---- Tema público: rosa vibrante -----------------------------------
+   Aplicado via classe `site-public` no <body> das páginas voltadas ao
+   cliente (portfólio, agendamento, avaliação, área do cliente, login).
+   O painel administrativo mantém a paleta verde-água original. */
+body.site-public {
+  --color-primary: #e5468f;
+  --color-primary-dark: #b32b6c;
+  --color-primary-light: #fde6f2;
+  --color-accent: #ff8fb3;
+  --color-accent-dark: #e8588b;
+  --color-bg: #fff3f8;
+  --color-border: #f8d8e8;
+  --color-text: #3a1c2c;
+  --color-text-muted: #8a6476;
+  --shadow-card: 0 10px 28px rgba(179, 43, 108, 0.14);
+  --shadow-soft: 0 3px 10px rgba(179, 43, 108, 0.1);
+}
+
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
     animation-duration: 0.001ms !important;
@@ -74,6 +92,72 @@ body {
     radial-gradient(circle at 100% 0%, rgba(47, 158, 143, 0.08) 0, transparent 40%),
     radial-gradient(circle at 0% 100%, rgba(255, 138, 91, 0.06) 0, transparent 35%);
   background-attachment: fixed;
+}
+
+/* ---------- Cenário de fundo animado (bg-scene) ----------------------
+   Blobs de gradiente, suaves e desfocados, boiando atrás do conteúdo.
+   Ficam visíveis nas margens/vãos entre cartões (que são opacos) e
+   reagem de leve ao mouse (desktop) e ao scroll via motion.js — dando
+   sensação de ambiente "vivo" sem atrapalhar a leitura ou a performance
+   em mobile. */
+.bg-scene {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+  transition: transform 500ms var(--ease-out-expo);
+  will-change: transform;
+}
+.bg-scene .blob {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(8px);
+  opacity: 0.55;
+  will-change: transform;
+  transition: transform 900ms var(--ease-out-expo);
+}
+.bg-scene .blob-1 {
+  width: clamp(220px, 42vw, 420px);
+  height: clamp(220px, 42vw, 420px);
+  top: -8%;
+  right: -10%;
+  background: radial-gradient(circle at 35% 35%, #ffd3e6, var(--color-primary, #e5468f) 75%);
+  animation: blobDrift1 16s ease-in-out infinite;
+}
+.bg-scene .blob-2 {
+  width: clamp(180px, 34vw, 340px);
+  height: clamp(180px, 34vw, 340px);
+  bottom: -6%;
+  left: -8%;
+  background: radial-gradient(circle at 60% 40%, #ffe2ef, var(--color-accent, #ff8fb3) 75%);
+  animation: blobDrift2 20s ease-in-out infinite;
+}
+.bg-scene .blob-3 {
+  width: clamp(120px, 22vw, 240px);
+  height: clamp(120px, 22vw, 240px);
+  top: 38%;
+  left: 52%;
+  background: radial-gradient(circle at 45% 45%, #fff0f6, var(--color-primary-dark, #b32b6c) 80%);
+  animation: blobDrift3 24s ease-in-out infinite;
+  opacity: 0.35;
+}
+@media (max-width: 640px) {
+  .bg-scene .blob-3 { display: none; }
+  .bg-scene .blob { opacity: 0.4; }
+}
+@keyframes blobDrift1 {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  33%      { transform: translate(-6%, 8%) scale(1.08); }
+  66%      { transform: translate(4%, -4%) scale(0.96); }
+}
+@keyframes blobDrift2 {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  50%      { transform: translate(8%, -10%) scale(1.12); }
+}
+@keyframes blobDrift3 {
+  0%, 100% { transform: translate(0, 0) rotate(0deg) scale(1); }
+  50%      { transform: translate(-10%, 10%) rotate(20deg) scale(1.15); }
 }
 
 a { color: var(--color-primary-dark); }
