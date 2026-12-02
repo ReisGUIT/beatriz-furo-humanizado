@@ -22,6 +22,7 @@ body.landing {
   letter-spacing: -0.005em;
 }
 html:has(body.landing) { scroll-behavior: smooth; }
+body.landing { overflow-x: clip; }
 body.landing .bg-scene .blob { opacity: 0.35; }
 body.landing .bg-scene .blob-3 { display: none; }
 body.landing p { color: var(--ink-soft); }
@@ -450,7 +451,7 @@ body.landing h1, body.landing h2, body.landing h3 { color: var(--ink); }
   .trust-badge .avatars img { width: 24px; height: 24px; }
   .hero3d-copy h1 { font-size: clamp(32px, 9vw, 42px); margin-bottom: 10px; }
   .hero3d-copy h1 br { display: none; }
-  .hero3d-copy p { font-size: 14px; line-height: 1.5; margin-bottom: 14px; }
+  .hero3d-copy p { display: none; }
   .hero3d-cta { gap: 16px; }
   .hero3d-cta .pill-lg { height: 44px; padding: 0 20px; font-size: 14px; }
   .hero3d-stage {
@@ -679,6 +680,10 @@ body.landing .statement p.statement-text { color: var(--ink); }
   box-shadow: 0 40px 90px -60px rgba(179, 43, 108, 0.5);
   padding: 80px 24px 64px;
   text-align: center;
+  overflow: hidden;
+}
+@media (min-width: 960px) {
+  .landing .arc-stage { transform: scale(1.32); margin: 64px auto 70px; }
 }
 .landing .arc-showcase { margin: 0; padding: 0; }
 .landing .arc-subtitle { display: none; }
@@ -718,7 +723,7 @@ body.landing .statement p.statement-text { color: var(--ink); }
   gap: 32px;
   align-items: center;
 }
-.cta-band h2 { color: #fff; font-size: clamp(34px, 4.2vw, 58px); line-height: 1.02; letter-spacing: -0.04em; font-weight: 600; margin: 0; }
+body.landing .cta-band h2 { color: #fff; font-size: clamp(34px, 4.2vw, 58px); line-height: 1.02; letter-spacing: -0.04em; font-weight: 600; margin: 0; }
 .cta-band h2 em { color: #ffb3d1; }
 body.landing .cta-band p { color: rgba(255, 255, 255, 0.72); font-size: 16px; line-height: 1.6; margin: 0 0 22px; }
 @media (max-width: 959px) { .cta-band { grid-template-columns: 1fr; padding: 54px 28px; border-radius: 28px; } }

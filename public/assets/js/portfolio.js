@@ -46,6 +46,8 @@
 
     function renderServices(services) {
       grid.innerHTML = services
+        .slice()
+        .sort((a, b) => a.id - b.id)
         .map(
           (s, i) => `
         <div class="service-card" data-category="${escapeHtml(s.category)}" style="--reveal-delay:${i * 80}ms">
@@ -61,7 +63,7 @@
               ${s.healing_time ? `<span>cicatriza em ${escapeHtml(s.healing_time)}</span>` : ''}
             </div>
             <div class="service-foot">
-              <div class="price">${formatCurrency(s.price_cents)}</div>
+              <div class="price">${s.price_cents ? formatCurrency(s.price_cents) : 'Sem custo'}</div>
               <a class="pill pill-dark" href="agendar.html?service=${s.id}">Agendar <span class="arr" aria-hidden="true">→</span></a>
             </div>
           </div>

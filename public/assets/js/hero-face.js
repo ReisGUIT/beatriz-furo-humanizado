@@ -40,11 +40,11 @@
   // Ordem, posição no giro (quadro em que a joia entra) e para onde vai
   // a etiqueta (fração da largura/altura do palco, a partir do ponto).
   var PIERCINGS = [
-    { key: 'nostril', name: 'Nostril', heal: 'cicatriza em 2 a 4 meses', at: 10, tag: [-0.2, -0.1], kind: 'gem' },
-    { key: 'septo', name: 'Septo', heal: 'cicatriza em 6 a 8 semanas', at: 28, tag: [-0.2, 0.09], kind: 'septum' },
-    { key: 'lobulo', name: 'Lóbulo', heal: 'cicatriza em 6 a 8 semanas', at: 64, tag: [0.16, 0.1], kind: 'crystal' },
-    { key: 'tragus', name: 'Tragus', heal: 'cicatriza em 4 a 9 meses', at: 82, tag: [0.2, 0.01], kind: 'ball' },
-    { key: 'helix', name: 'Hélix', heal: 'cicatriza em 3 a 6 meses', at: 99, tag: [0.15, -0.1], kind: 'hoop' },
+    { key: 'nostril', name: 'Nostril', heal: 'cicatriza em 2 a 4 meses', at: 18, tag: [-0.32, -0.12], kind: 'gem' },
+    { key: 'septo', name: 'Septo', heal: 'cicatriza em 6 a 8 semanas', at: 34, tag: [-0.32, 0.11], kind: 'septum' },
+    { key: 'lobulo', name: 'Lóbulo', heal: 'cicatriza em 6 a 8 semanas', at: 64, tag: [0.16, 0.11], kind: 'crystal' },
+    { key: 'tragus', name: 'Tragus', heal: 'cicatriza em 4 a 9 meses', at: 82, tag: [0.22, 0.0], kind: 'ball' },
+    { key: 'helix', name: 'Hélix', heal: 'cicatriza em 3 a 6 meses', at: 99, tag: [0.15, -0.11], kind: 'hoop' },
   ];
   var LOCK = 16; // quadros que a mira leva para travar no ponto
 
@@ -142,6 +142,10 @@
   function updateOverlay(f, staticMode) {
     var unit = W / 100; // 1% da largura do palco
     var activeKey = null;
+    var yaw = clamp(f / 100, 0, 1); // 0 = de frente, 1 = de perfil
+    // no celular só a etiqueta do último piercing colocado fica visível
+    var lastPlaced = null;
+    PIERCINGS.forEach(function (p) { if (staticMode || f - p.at >= 0) lastPlaced = p.key; });
 
     PIERCINGS.forEach(function (p, idx) {
       var el = parts[p.key];
@@ -176,7 +180,8 @@
       // HUD "mapeando …"
       var hudOp = d < 0 ? smooth(-LOCK + 3, -LOCK + 7, d) * (1 - smooth(-1, 1, d)) : 0;
       el.hud.style.opacity = hudOp.toFixed(3);
-      el.hud.style.transform = 'translate(' + (x - s2).toFixed(1) + 'px,' + (y - drift - s2 - 20).toFixed(1) + 'px)';
+      var hudX = clamp(x - s2, 4, W - (el.hud.offsetWidth || 120) - 4);
+      el.hud.style.transform = 'translate(' + hudX.toFixed(1) + 'px,' + (y - drift - s2 - 20).toFixed(1) + 'px)';
 
       // brilho no encaixe
       var burstT = clamp(d / 5, 0, 1);
@@ -187,16 +192,18 @@
 
       // joia
       var js = staticMode ? 1 : popScale(clamp(d / 5, 0, 1));
-      el.jewel.setAttribute('transform', 'translate(' + x.toFixed(1) + ' ' + y.toFixed(1) + ') scale(' + (js * unit).toFixed(3) + ')');
+      // a argola do septo é vista de frente no começo e de lado no perfil
+      var sx = p.kind === 'septum' ? lerp(1, 0.42, yaw) : 1;
+      el.jewel.setAttribute('transform', 'translate(' + x.toFixed(1) + ' ' + y.toFixed(1) + ') scale(' + (js * unit * sx).toFixed(3) + ' ' + (js * unit).toFixed(3) + ')');
       el.jewel.style.opacity = d >= 0 ? 1 : 0;
 
       // etiqueta + linha
       var tagT = staticMode ? 1 : easeOut(clamp((d - 1) / 7, 0, 1));
       var tx = x + p.tag[0] * W * tagT, ty = y + p.tag[1] * H * tagT;
-      if (isSmall) { // no celular a etiqueta não pode sair do palco
-        var tagW = el.tag.offsetWidth || 110;
-        tx = p.tag[0] < 0 ? clamp(tx, tagW + 6, W - 6) : clamp(tx, 6, W - tagW - 6);
-      }
+      // a etiqueta nunca sai do palco (não invade o texto nem os números)
+      var tagW = el.tag.offsetWidth || 120;
+      tx = p.tag[0] < 0 ? clamp(tx, tagW + 8, Math.max(tagW + 8, x - 10)) : clamp(tx, Math.min(x + 10, W - tagW - 8), W - tagW - 8);
+      if (isSmall && p.key !== lastPlaced) tagT = 0;
       el.tag.style.opacity = tagT.toFixed(3);
       el.tag.style.transform = 'translate(' + tx.toFixed(1) + 'px,' + ty.toFixed(1) + 'px)';
       el.line.setAttribute('x1', x.toFixed(1));
