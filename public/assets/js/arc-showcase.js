@@ -10,14 +10,17 @@
     { name: 'Lóbulo', id: 'photo-1749027886921-606b713795a1' },
     { name: 'Hélix', id: 'photo-1560577938-a5ed9b19fe12' },
     { name: 'Cartilagem', id: 'photo-1723986071829-42d53407ae38' },
-    { name: 'Nostril', id: 'photo-1710301443142-b9a3883a8b59' },
-    { name: 'Septo', id: 'photo-1603323226047-df6de54ddc13' },
+    { name: 'Nostril', id: 'photo-1657039610698-6951ceeb31b4' },
+    { name: 'Septo', id: 'photo-1785559628246-d1530927c2ab' },
     { name: 'Microdermal', id: 'photo-1702034802346-1837090e3b30' },
     { name: 'Acompanhamento', id: 'photo-1612225865069-66aff23a15ad' },
   ];
 
+  // Mantém o furo dentro do recorte vertical do card.
+  var FOCUS = { 'photo-1657039610698-6951ceeb31b4': '&crop=focalpoint&fp-x=0.34&fp-y=0.6' };
+
   function imgUrl(id, w) {
-    return 'https://images.unsplash.com/' + id + '?fm=jpg&q=70&w=' + w + '&auto=format&fit=crop';
+    return 'https://images.unsplash.com/' + id + '?fm=jpg&q=70&w=' + w + '&h=' + Math.round(w * 4 / 3) + '&auto=format&fit=crop' + (FOCUS[id] || '');
   }
 
   function init() {

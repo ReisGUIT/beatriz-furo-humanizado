@@ -6,26 +6,32 @@
     'Lóbulo': 'photo-1749027886921-606b713795a1',
     'Hélix': 'photo-1560577938-a5ed9b19fe12',
     'Cartilagem (Tragus/Daith)': 'photo-1723986071829-42d53407ae38',
-    'Nostril': 'photo-1710301443142-b9a3883a8b59',
-    'Septo': 'photo-1603323226047-df6de54ddc13',
+    'Nostril': 'photo-1657039610698-6951ceeb31b4',
+    'Septo': 'photo-1785559628246-d1530927c2ab',
     'Microdermal': 'photo-1702034802346-1837090e3b30',
     'Reavaliação / Retorno': 'photo-1612225865069-66aff23a15ad',
   };
   var IMAGE_BY_CATEGORY = {
     'Orelha': 'photo-1749027886921-606b713795a1',
-    'Nariz': 'photo-1710301443142-b9a3883a8b59',
+    'Nariz': 'photo-1657039610698-6951ceeb31b4',
     'Corpo': 'photo-1702034802346-1837090e3b30',
     'Acompanhamento': 'photo-1612225865069-66aff23a15ad',
   };
   var FALLBACK_IMAGE = 'photo-1749027886921-606b713795a1';
 
-  // Ponto focal vertical (0 = topo, 1 = base) para fotos em que o furo fica fora do centro.
-  var FOCUS_Y = { 'photo-1603323226047-df6de54ddc13': 0.72 };
+  // Enquadramento no furo: [x, y, zoom] — x/y de 0 a 1 a partir do canto superior esquerdo.
+  var FOCUS = {
+    'photo-1657039610698-6951ceeb31b4': [0.34, 0.66, 1.3], // nostril: argola na asa do nariz
+    'photo-1785559628246-d1530927c2ab': [0.47, 0.66, 1.6]  // septo: argola no centro do nariz
+  };
+  function focusParams(id) {
+    var f = FOCUS[id];
+    return f ? '&crop=focalpoint&fp-x=' + f[0] + '&fp-y=' + f[1] + '&fp-z=' + f[2] : '';
+  }
 
   function imageFor(service) {
     var id = IMAGE_BY_NAME[service.name] || IMAGE_BY_CATEGORY[service.category] || FALLBACK_IMAGE;
-    var focus = FOCUS_Y[id] ? '&crop=focalpoint&fp-x=0.5&fp-y=' + FOCUS_Y[id] : '';
-    return 'https://images.unsplash.com/' + id + '?fm=jpg&q=70&w=700&h=520&auto=format&fit=crop' + focus;
+    return 'https://images.unsplash.com/' + id + '?fm=jpg&q=72&w=700&h=525&auto=format&fit=crop' + focusParams(id);
   }
 
   async function run() {
