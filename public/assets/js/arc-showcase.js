@@ -17,7 +17,10 @@
   ];
 
   // Mantém o furo dentro do recorte vertical do card.
-  var FOCUS = { 'photo-1657039610698-6951ceeb31b4': '&crop=focalpoint&fp-x=0.34&fp-y=0.6' };
+  var FOCUS = {
+    'photo-1657039610698-6951ceeb31b4': '&crop=focalpoint&fp-x=0.32&fp-y=0.74&fp-z=1.4',
+    'photo-1785559628246-d1530927c2ab': '&crop=focalpoint&fp-x=0.47&fp-y=0.74&fp-z=1.3'
+  };
 
   function imgUrl(id, w) {
     return 'https://images.unsplash.com/' + id + '?fm=jpg&q=70&w=' + w + '&h=' + Math.round(w * 4 / 3) + '&auto=format&fit=crop' + (FOCUS[id] || '');
