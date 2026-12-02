@@ -131,6 +131,49 @@
     if (playAttempt && playAttempt.catch) playAttempt.catch(function () {});
   }
 
+  // Seção "um piercing de cada vez" (hero, portfólio): em telas grandes e
+  // sem reduce-motion, fixa o cartão central (position: sticky via CSS,
+  // classe .is-pinned) e vai ativando cada pin conforme o progresso do
+  // scroll dentro da faixa alta de .piercing-track. Em telas pequenas ou
+  // com reduce-motion, não faz nada — os pins já têm .reveal-pop no HTML
+  // e aparecem com um pop simples assim que entram na tela (initObserver
+  // cuida disso), sem precisar de altura extra de scroll.
+  function initPiercingReveal() {
+    var track = document.querySelector('.piercing-track');
+    if (!track) return;
+    var pins = Array.prototype.slice.call(track.querySelectorAll('.piercing-pin'));
+    if (!pins.length) return;
+
+    var canPin = !prefersReduced &&
+      window.matchMedia && window.matchMedia('(min-width: 861px)').matches;
+    if (!canPin) return;
+
+    track.classList.add('is-pinned');
+    pins.forEach(function (pin) { pin.classList.remove('reveal-pop', 'reveal'); });
+
+    var thresholds = [0.12, 0.38, 0.62, 0.84];
+    var ticking = false;
+
+    function update() {
+      var rect = track.getBoundingClientRect();
+      var total = track.offsetHeight - window.innerHeight;
+      var scrolled = -rect.top;
+      var progress = total > 0 ? Math.min(Math.max(scrolled / total, 0), 1) : 0;
+      pins.forEach(function (pin, i) {
+        var t = thresholds[i] != null ? thresholds[i] : i / pins.length;
+        pin.classList.toggle('is-active', progress >= t);
+      });
+      ticking = false;
+    }
+    function requestTick() {
+      if (!ticking) { ticking = true; requestAnimationFrame(update); }
+    }
+
+    window.addEventListener('scroll', requestTick, { passive: true });
+    window.addEventListener('resize', requestTick);
+    update();
+  }
+
   function initStickyCta() {
     var bar = document.querySelector('.sticky-cta');
     var hero = document.querySelector('.hero');
@@ -157,6 +200,7 @@
   }
 
   function ready() {
+    initPiercingReveal();
     applyStagger();
     initObserver();
     initStickyCta();

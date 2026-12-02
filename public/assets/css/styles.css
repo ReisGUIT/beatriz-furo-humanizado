@@ -606,6 +606,133 @@ tr:last-child td { border-bottom: none; }
   letter-spacing: 0.03em;
 }
 
+/* ---------- Piercing reveal (hero: cada piercing aparece com o scroll) ----------
+   Em telas grandes, sem reduce-motion, motion.js fixa (sticky) o cartão central
+   enquanto a página rola e vai ativando cada "pin" em sequência (hélix, lóbulo,
+   tragus, nariz) — mesmo princípio de scrollytelling do vídeo de referência.
+   Sem JS, com reduce-motion ou em telas pequenas, os pins simplesmente aparecem
+   com um pop suave assim que a seção entra na tela (classe .reveal-pop já usada
+   em outros lugares do site), sem precisar de nenhuma altura extra de scroll. */
+.piercing-reveal {
+  padding: 8px 16px 64px;
+  overflow: visible;
+}
+.piercing-track { overflow: visible; }
+.piercing-stick {
+  max-width: 1080px;
+  margin: 0 auto;
+  text-align: center;
+}
+.piercing-kicker {
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--color-primary-dark);
+  margin-bottom: 6px;
+}
+.piercing-heading {
+  font-size: 26px;
+  color: var(--color-text);
+  margin-bottom: 36px;
+}
+.piercing-stage {
+  position: relative;
+  width: min(440px, 80vw);
+  aspect-ratio: 1 / 1;
+  margin: 0 auto;
+}
+.piercing-portrait {
+  position: absolute;
+  inset: 15%;
+  border-radius: 50%;
+  overflow: hidden;
+  border: 6px solid #fff;
+  box-shadow: var(--shadow-card);
+}
+.piercing-portrait img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.piercing-pin {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  max-width: 180px;
+  background: #fff;
+  border-radius: 999px;
+  padding: 6px 14px 6px 6px;
+  box-shadow: var(--shadow-soft);
+}
+.piercing-pin img {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  object-fit: cover;
+  flex-shrink: 0;
+  border: 2px solid var(--color-primary-light);
+}
+.piercing-pin-label {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--color-text);
+  text-align: left;
+}
+.piercing-pin-helix { top: 4%; left: -6%; }
+.piercing-pin-lobulo { bottom: 10%; left: -10%; }
+.piercing-pin-tragus { top: 8%; right: -10%; }
+.piercing-pin-nariz { bottom: 2%; right: -4%; }
+
+/* Scroll-pin ativado por motion.js (telas grandes, sem reduce-motion) */
+@media (min-width: 861px) {
+  .piercing-track.is-pinned {
+    position: relative;
+    height: 230vh;
+  }
+  .piercing-track.is-pinned .piercing-stick {
+    position: sticky;
+    top: 64px;
+    height: calc(100vh - 96px);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+  .piercing-track.is-pinned .piercing-pin {
+    opacity: 0;
+    transform: translateY(14px) scale(0.92);
+    transition: opacity 550ms var(--ease-out-expo), transform 550ms var(--ease-out-expo);
+  }
+  .piercing-track.is-pinned .piercing-pin.is-active {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* Telas pequenas: cartões empilhados, sem posicionamento absoluto nem scroll-pin */
+@media (max-width: 640px) {
+  .piercing-stage {
+    width: 100%;
+    aspect-ratio: auto;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 14px;
+  }
+  .piercing-portrait {
+    position: static;
+    width: 200px;
+    height: 200px;
+    margin-bottom: 4px;
+  }
+  .piercing-pin {
+    position: static;
+    width: 100%;
+    max-width: 280px;
+  }
+}
+
 /* ---------- Filter chips (categorias de serviço) ---------- */
 .filter-chips {
   display: flex;
