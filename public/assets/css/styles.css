@@ -632,6 +632,115 @@ tr:last-child td { border-bottom: none; }
 .filter-chip:active { transform: scale(0.96); }
 .filter-chip.active { background: var(--color-primary); border-color: var(--color-primary); color: #fff; }
 
+/* ---------- Arc showcase ("leque" de resultados) --------------------
+   Carrossel em arco: o card central fica grande e nítido, os vizinhos
+   se afastam em leque (menores, rotacionados, com leve desfoque),
+   como um baralho aberto à mão. Ver assets/js/arc-showcase.js. */
+.arc-showcase {
+  margin-top: 56px;
+  text-align: center;
+}
+.arc-subtitle {
+  max-width: 480px;
+  margin: 0 auto 8px;
+  color: var(--color-text-muted);
+  font-size: 14px;
+}
+.arc-stage {
+  position: relative;
+  height: 260px;
+  margin: 8px auto 4px;
+  max-width: 640px;
+  outline: none;
+}
+.arc-track {
+  position: absolute;
+  inset: 0;
+}
+.arc-card {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 128px;
+  height: 168px;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  box-shadow: var(--shadow-card);
+  cursor: pointer;
+  transition: transform 550ms var(--ease-out-expo),
+              opacity 550ms var(--ease-out-expo),
+              filter 550ms var(--ease-out-expo);
+  will-change: transform, opacity, filter;
+  touch-action: pan-y;
+}
+.arc-card img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  pointer-events: none;
+}
+.arc-card-label {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  padding: 7px 10px;
+  background: linear-gradient(transparent, rgba(20, 8, 16, 0.6));
+  color: #fff;
+  font-size: 11.5px;
+  font-weight: 700;
+  text-align: left;
+}
+.arc-nav {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 50;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: 1.5px solid var(--color-border);
+  background: var(--color-card);
+  color: var(--color-primary-dark);
+  font-size: 20px;
+  line-height: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  box-shadow: var(--shadow-soft);
+  transition: background var(--dur-fast) var(--ease-standard),
+              transform var(--dur-instant) var(--ease-standard);
+}
+.arc-nav:hover { background: var(--color-primary-light); }
+.arc-nav:active { transform: translateY(-50%) scale(0.92); }
+.arc-nav-prev { left: 0; }
+.arc-nav-next { right: 0; }
+.arc-dots {
+  display: flex;
+  gap: 7px;
+  justify-content: center;
+  margin: 10px 0 20px;
+}
+.arc-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--color-border);
+  border: none;
+  padding: 0;
+  cursor: pointer;
+  transition: background var(--dur-fast) var(--ease-standard),
+              transform var(--dur-fast) var(--ease-standard);
+}
+.arc-dot.active { background: var(--color-primary); transform: scale(1.3); }
+@media (max-width: 560px) {
+  .arc-stage { height: 200px; }
+  .arc-card { width: 96px; height: 128px; }
+  .arc-nav { width: 34px; height: 34px; font-size: 17px; }
+}
+
 /* ---------- Service cards (com foto) ---------- */
 .service-grid {
   display: grid;
