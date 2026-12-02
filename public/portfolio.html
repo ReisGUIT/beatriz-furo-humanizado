@@ -11,6 +11,32 @@
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet" />
 <link rel="stylesheet" href="assets/css/styles.css" />
 <link rel="stylesheet" href="assets/css/landing.css" />
+<script>
+  // Sempre abrir no topo (no "head"): o celular costuma reabrir a página
+  // onde a pessoa parou ou com um #seção no endereço. Só links internos com
+  // ?secao=... (ex.: vindos da página de termos) levam direto a uma seção.
+  (function () {
+    try { if ('scrollRestoration' in history) history.scrollRestoration = 'manual'; } catch (e) {}
+    var secao = null;
+    try { secao = new URLSearchParams(location.search).get('secao'); } catch (e) {}
+    if (location.hash || secao) {
+      try { history.replaceState(null, '', location.pathname); } catch (e) {}
+    }
+    var touched = false;
+    ['touchstart', 'wheel', 'keydown', 'mousedown'].forEach(function (ev) {
+      window.addEventListener(ev, function () { touched = true; }, { passive: true, once: true });
+    });
+    function settle() {
+      if (touched) return;
+      var el = secao && document.getElementById(secao);
+      if (el) el.scrollIntoView();
+      else window.scrollTo(0, 0);
+    }
+    window.addEventListener('DOMContentLoaded', settle);
+    window.addEventListener('load', function () { settle(); setTimeout(settle, 120); });
+    window.addEventListener('pageshow', function (e) { if (e.persisted) { touched = false; secao = null; settle(); } });
+  })();
+</script>
 </head>
 <body class="site-public landing">
   <div class="bg-scene" aria-hidden="true"><span class="blob blob-1"></span><span class="blob blob-2"></span><span class="blob blob-3"></span></div>
