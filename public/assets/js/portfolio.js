@@ -50,18 +50,20 @@
           (s, i) => `
         <div class="service-card" data-category="${escapeHtml(s.category)}" style="--reveal-delay:${i * 80}ms">
           <div class="service-media">
+            <span class="service-category">${escapeHtml(s.category)}</span>
             <img src="${imageFor(s)}" alt="${escapeHtml(s.name)} — foto ilustrativa" loading="lazy" />
           </div>
           <div class="service-body">
-            <span class="service-category">${escapeHtml(s.category)}</span>
             <h3>${escapeHtml(s.name)}</h3>
             <p class="small">${escapeHtml(s.description || '')}</p>
             <div class="meta">
-              <span>⏱ ${s.duration_min} min</span>
-              ${s.healing_time ? `<span>🩹 cicatriza em ${escapeHtml(s.healing_time)}</span>` : ''}
+              <span>${s.duration_min} min</span>
+              ${s.healing_time ? `<span>cicatriza em ${escapeHtml(s.healing_time)}</span>` : ''}
             </div>
-            <div class="price">${formatCurrency(s.price_cents)}</div>
-            <a class="btn btn-primary btn-block" href="agendar.html?service=${s.id}">Agendar este serviço</a>
+            <div class="service-foot">
+              <div class="price">${formatCurrency(s.price_cents)}</div>
+              <a class="pill pill-dark" href="agendar.html?service=${s.id}">Agendar <span class="arr" aria-hidden="true">→</span></a>
+            </div>
           </div>
         </div>`
         )

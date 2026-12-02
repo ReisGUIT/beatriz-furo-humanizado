@@ -176,7 +176,7 @@
 
   function initStickyCta() {
     var bar = document.querySelector('.sticky-cta');
-    var hero = document.querySelector('.hero');
+    var hero = document.querySelector('.hero, .hero3d');
     if (!bar) return;
     if (!hero) {
       bar.classList.add('visible');
