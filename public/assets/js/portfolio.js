@@ -3,19 +3,19 @@
   // uso livre, inclusive comercial, sem necessidade de permissão).
   // Mapeadas por nome de serviço, com fallback por categoria.
   var IMAGE_BY_NAME = {
-    'Lóbulo': 'photo-1587337905415-bb0d87a75610',
-    'Hélix': 'photo-1713403857841-5f48144b2e08',
-    'Cartilagem (Tragus/Daith)': 'photo-1635488640163-e5f6782cda6e',
-    'Nostril': 'photo-1762337379880-399126a1d27c',
-    'Septo': 'photo-1634656883281-3a665dd2bb8a',
-    'Microdermal': 'photo-1704445010872-2faefdd733aa',
-    'Reavaliação / Retorno': 'photo-1688565631957-0306970fdd74',
+    'Lóbulo': 'photo-1704445010872-2faefdd733aa',
+    'Hélix': 'photo-1762337379880-399126a1d27c',
+    'Cartilagem (Tragus/Daith)': 'photo-1634656883281-3a665dd2bb8a',
+    'Nostril': 'photo-1619203451989-53f6d2ca0e57',
+    'Septo': 'photo-1714700513036-558227ceabc4',
+    'Microdermal': 'photo-1688565631957-0306970fdd74',
+    'Reavaliação / Retorno': 'photo-1762337379880-399126a1d27c',
   };
   var IMAGE_BY_CATEGORY = {
-    'Orelha': 'photo-1587337905415-bb0d87a75610',
-    'Nariz': 'photo-1634656883281-3a665dd2bb8a',
-    'Corpo': 'photo-1704445010872-2faefdd733aa',
-    'Acompanhamento': 'photo-1688565631957-0306970fdd74',
+    'Orelha': 'photo-1704445010872-2faefdd733aa',
+    'Nariz': 'photo-1714700513036-558227ceabc4',
+    'Corpo': 'photo-1688565631957-0306970fdd74',
+    'Acompanhamento': 'photo-1762337379880-399126a1d27c',
   };
   var FALLBACK_IMAGE = 'photo-1619203451989-53f6d2ca0e57';
 
