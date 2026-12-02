@@ -597,6 +597,41 @@ body.landing .statement p.statement-text { color: var(--ink); }
 }
 
 /* =========================================================
+   Conforto: Antes / Durante / Depois
+   ========================================================= */
+.comfort-grid { display: grid; grid-template-columns: 1fr 1.08fr 1fr; gap: 16px; align-items: stretch; }
+.comfort-col {
+  background: rgba(255, 255, 255, 0.85);
+  border: 1px solid rgba(255, 255, 255, 0.95);
+  border-radius: 28px;
+  padding: 26px 24px 18px;
+  box-shadow: 0 24px 60px -40px rgba(38, 18, 29, 0.45);
+}
+.comfort-col-mid { background: var(--ink); border-color: var(--ink); box-shadow: 0 30px 70px -36px rgba(38, 18, 29, 0.7); }
+.comfort-col header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 18px; }
+.comfort-col .phase { font-family: var(--f-serif); font-style: italic; font-size: 30px; color: var(--rose); line-height: 1; }
+.comfort-col .phase-n { font: 600 12px/1 ui-monospace, Menlo, monospace; color: rgba(38, 18, 29, 0.35); letter-spacing: 0.1em; }
+.comfort-col-mid .phase { color: #ffb3d1; }
+.comfort-col-mid .phase-n { color: rgba(255, 255, 255, 0.4); }
+.comfort-col ul { list-style: none; margin: 0; padding: 0; }
+.comfort-col li { position: relative; padding: 14px 0 14px 26px; border-top: 1px dashed var(--line); }
+.comfort-col li:first-child { border-top: 0; padding-top: 4px; }
+.comfort-col li::before {
+  content: ""; position: absolute; left: 0; top: 19px;
+  width: 12px; height: 12px; border-radius: 50%;
+  background: var(--rose); box-shadow: 0 0 0 4px rgba(229, 70, 143, 0.15);
+}
+.comfort-col li:first-child::before { top: 9px; }
+.comfort-col strong { display: block; font-size: 15.5px; letter-spacing: -0.01em; color: var(--ink); margin-bottom: 4px; }
+body.landing .comfort-col p { font-size: 13.5px; line-height: 1.55; margin: 0; }
+.comfort-col-mid li { border-top-color: rgba(255, 255, 255, 0.12); }
+.comfort-col-mid li::before { background: #ffb3d1; box-shadow: 0 0 0 4px rgba(255, 179, 209, 0.18); }
+.comfort-col-mid strong { color: #fff; }
+body.landing .comfort-col-mid p { color: rgba(255, 255, 255, 0.7); }
+body.landing .comfort-note { text-align: center; font-size: 13px; max-width: 620px; margin: 26px auto 0; }
+@media (max-width: 959px) { .comfort-grid { grid-template-columns: 1fr; } }
+
+/* =========================================================
    Como funciona
    ========================================================= */
 .steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; counter-reset: step; position: relative; }
