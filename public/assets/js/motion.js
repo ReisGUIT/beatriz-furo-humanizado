@@ -105,6 +105,32 @@
     window.addEventListener('scroll', requestTick, { passive: true });
   }
 
+  // Vídeo ambiente do hero (portfólio): injeta a fonte só quando compensa —
+  // tela grande o bastante, sem "reduce motion" e sem Save-Data ativo. No
+  // mobile e em conexões lentas fica só a foto estática (já no <img> ao
+  // lado), que é bem mais leve.
+  function initHeroVideo() {
+    if (prefersReduced) return;
+    var video = document.querySelector('.hero-ambient-video');
+    if (!video) return;
+
+    var isLargeEnough = window.matchMedia && window.matchMedia('(min-width: 760px)').matches;
+    var conn = navigator.connection || navigator.mozConnection || navigator.webkitConnection;
+    var dataSaverOrSlow = conn && (conn.saveData || /^(slow-2g|2g)$/.test(conn.effectiveType || ''));
+    if (!isLargeEnough || dataSaverOrSlow) return;
+
+    var source = document.createElement('source');
+    source.src = 'https://videos.pexels.com/video-files/35728942/15142718_1920_1080_30fps.mp4';
+    source.type = 'video/mp4';
+    video.appendChild(source);
+    video.addEventListener('playing', function () {
+      video.classList.add('is-playing');
+    });
+    video.load();
+    var playAttempt = video.play();
+    if (playAttempt && playAttempt.catch) playAttempt.catch(function () {});
+  }
+
   function initStickyCta() {
     var bar = document.querySelector('.sticky-cta');
     var hero = document.querySelector('.hero');
@@ -135,6 +161,7 @@
     initObserver();
     initStickyCta();
     initBgScene();
+    initHeroVideo();
   }
 
   // Expose a tiny API so page scripts can re-scan after injecting content
