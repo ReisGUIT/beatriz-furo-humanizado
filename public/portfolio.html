@@ -21,24 +21,62 @@
   </div>
 
   <section class="hero">
+    <div class="hero-media">
+      <img
+        src="https://images.unsplash.com/photo-1587337905415-bb0d87a75610?fm=jpg&q=70&w=400&auto=format&fit=crop"
+        alt="Close de brinco discreto em orelha, representando um furo cicatrizado com cuidado"
+        loading="eager" />
+    </div>
     <h1>Furo humanizado, com cuidado de enfermagem</h1>
     <p>Procedimentos de piercing realizados por enfermeira, com biossegurança, acolhimento e orientação completa antes, durante e depois do seu furo.</p>
     <div class="hero-actions">
       <a href="agendar.html" class="btn btn-primary">Agendar meu horário</a>
       <a href="cliente.html" class="btn btn-outline">Já sou paciente</a>
     </div>
+
+    <div class="stat-strip" data-stagger="100">
+      <div class="stat reveal-pop">
+        <strong data-count-to="500" data-count-suffix="+">0</strong>
+        <span>Furos realizados</span>
+      </div>
+      <div class="stat reveal-pop">
+        <strong data-count-to="4.9" data-count-decimals="1">0</strong>
+        <span>Avaliação média</span>
+      </div>
+      <div class="stat reveal-pop">
+        <strong data-count-to="100" data-count-suffix="%">0</strong>
+        <span>Material esterilizado</span>
+      </div>
+    </div>
   </section>
 
   <div class="page">
-    <div class="section-title">
-      <h2>Nossos serviços</h2>
-    </div>
-    <div id="services-loading" class="empty-state">Carregando serviços…</div>
-    <div id="service-grid" class="service-grid"></div>
 
-    <div class="section-title" style="margin-top:48px;">
-      <h2>O que as pacientes dizem</h2>
-      <a href="avaliar.html" class="btn btn-ghost btn-sm">Deixar uma avaliação</a>
+    <div class="card reveal" style="display:flex; gap:16px; align-items:center; flex-wrap:wrap; margin-bottom: 40px;">
+      <img
+        src="https://images.unsplash.com/photo-1688565631957-0306970fdd74?fm=jpg&q=70&w=300&auto=format&fit=crop"
+        alt="Bandeja com instrumentos esterilizados"
+        style="width:96px; height:96px; object-fit:cover; border-radius:var(--radius-md); flex-shrink:0;" />
+      <div>
+        <h3 style="margin-bottom:4px;">Biossegurança em primeiro lugar</h3>
+        <p class="small muted" style="margin:0;">Agulhas descartáveis de uso único, materiais esterilizados em autoclave e protocolo completo de assepsia em cada atendimento — conduzido por profissional de enfermagem.</p>
+      </div>
+    </div>
+
+    <div class="section-title">
+      <h2 class="reveal">Nossos serviços</h2>
+    </div>
+
+    <div class="filter-chips reveal" id="filter-chips">
+      <button type="button" class="filter-chip active" data-filter="Todos">Todos</button>
+    </div>
+
+    <div id="services-loading" class="empty-state">Carregando serviços…</div>
+    <div id="service-grid" class="service-grid" data-stagger="80"></div>
+
+    <div class="section-title" style="margin-top:56px;">
+      <h2 class="reveal">O que as pacientes dizem</h2>
+      <a href="avaliar.html" class="btn btn-ghost btn-sm reveal">Deixar uma avaliação</a>
     </div>
     <div id="reviews-empty" class="empty-state hidden">Ainda não há avaliações publicadas.</div>
     <div id="review-grid" class="review-grid"></div>
@@ -48,7 +86,12 @@
     Furo Humanizado · Agendamentos sujeitos à avaliação prévia · Procedimento realizado por profissional de enfermagem
   </footer>
 
+  <div class="sticky-cta">
+    <a href="agendar.html" class="btn btn-primary btn-block">Agendar meu horário</a>
+  </div>
+
 <script src="assets/js/api.js"></script>
+<script src="assets/js/motion.js"></script>
 <script src="assets/js/portfolio.js"></script>
 </body>
 </html>

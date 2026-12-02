@@ -2,6 +2,18 @@
   const select = document.getElementById('service_id');
   const form = document.getElementById('review-form');
   const alertBox = document.getElementById('form-alert');
+  const picker = document.getElementById('star-picker');
+  const ratingField = document.getElementById('rating');
+
+  if (picker) {
+    picker.addEventListener('click', (event) => {
+      const btn = event.target.closest('button[data-value]');
+      if (!btn) return;
+      ratingField.value = btn.getAttribute('data-value');
+      picker.querySelectorAll('button').forEach((b) => b.classList.remove('active', 'just-picked'));
+      btn.classList.add('active', 'just-picked');
+    });
+  }
 
   try {
     const { services } = await api.get('/services');

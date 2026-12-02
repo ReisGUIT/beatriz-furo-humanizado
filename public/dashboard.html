@@ -15,25 +15,25 @@
         <div class="user-pill" id="user-pill"></div>
       </div>
 
-      <div class="card-row">
-        <div class="card stat-card">
+      <div class="card-row" data-stagger="90">
+        <div class="card stat-card reveal">
           <div class="stat-label">Faturamento do mês</div>
           <div class="stat-value" id="stat-revenue">—</div>
           <div class="stat-sub" id="stat-revenue-sub"></div>
         </div>
-        <div class="card stat-card">
+        <div class="card stat-card reveal">
           <div class="stat-label">Atendimentos concluídos</div>
           <div class="stat-value" id="stat-appointments">—</div>
           <div class="stat-sub" id="stat-appointments-sub"></div>
         </div>
-        <div class="card stat-card">
+        <div class="card stat-card reveal">
           <div class="stat-label">Novas pacientes</div>
           <div class="stat-value" id="stat-clients">—</div>
           <div class="stat-sub" id="stat-clients-sub"></div>
         </div>
       </div>
 
-      <div class="card" style="margin-top:18px;">
+      <div class="card reveal" style="margin-top:18px; --reveal-delay:120ms;">
         <div class="section-title">
           <h2>Próximos agendamentos</h2>
           <a href="agendamentos.html" class="btn btn-ghost btn-sm">Ver todos</a>
@@ -41,7 +41,7 @@
         <div id="upcoming-list"></div>
       </div>
 
-      <div class="card">
+      <div class="card reveal" style="--reveal-delay:190ms;">
         <div class="section-title">
           <h2>Avisos</h2>
         </div>
@@ -52,6 +52,7 @@
 
 <script src="assets/js/api.js"></script>
 <script src="assets/js/nav.js"></script>
+<script src="assets/js/motion.js"></script>
 <script src="assets/js/dashboard.js"></script>
 </body>
 </html>

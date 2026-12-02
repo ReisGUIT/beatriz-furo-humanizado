@@ -20,7 +20,7 @@
   </div>
 
   <div class="page page-narrow">
-    <div class="card">
+    <div class="card reveal">
       <h2>Conte como foi sua experiência</h2>
       <p class="muted small">Sua avaliação passa por uma checagem rápida da equipe antes de aparecer no portfólio.</p>
 
@@ -32,8 +32,16 @@
           <select id="service_id"><option value="">Não informar</option></select>
         </div>
         <div class="field">
-          <label for="rating">Sua nota</label>
-          <select id="rating" required>
+          <label id="rating-label">Sua nota</label>
+          <div class="star-picker" role="radiogroup" aria-labelledby="rating-label" id="star-picker">
+            <button type="button" data-value="5" aria-label="5 estrelas">★</button>
+            <button type="button" data-value="4" aria-label="4 estrelas">★</button>
+            <button type="button" data-value="3" aria-label="3 estrelas">★</button>
+            <button type="button" data-value="2" aria-label="2 estrelas">★</button>
+            <button type="button" data-value="1" aria-label="1 estrela">★</button>
+          </div>
+          <select id="rating" required class="sr-only" tabindex="-1">
+            <option value="">Escolha uma nota</option>
             <option value="5">★★★★★ — Excelente</option>
             <option value="4">★★★★☆ — Muito bom</option>
             <option value="3">★★★☆☆ — Bom</option>
@@ -59,6 +67,7 @@
   </div>
 
 <script src="assets/js/api.js"></script>
+<script src="assets/js/motion.js"></script>
 <script src="assets/js/avaliar.js"></script>
 </body>
 </html>

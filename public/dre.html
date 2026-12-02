@@ -15,7 +15,7 @@
         <div class="user-pill" id="user-pill"></div>
       </div>
 
-      <div class="card no-print">
+      <div class="card no-print reveal">
         <div class="field-row" style="margin:0;">
           <div class="field" style="margin:0; max-width:160px;">
             <label for="sel-year">Ano</label>
@@ -28,7 +28,7 @@
         </div>
       </div>
 
-      <div class="card" id="dre-print-area">
+      <div class="card reveal" id="dre-print-area" style="--reveal-delay:90ms">
         <div class="section-title">
           <h2 id="dre-title">DRE</h2>
           <button class="btn btn-outline btn-sm no-print" onclick="window.print()">🖨️ Imprimir / Salvar PDF</button>
@@ -70,7 +70,7 @@
         </form>
       </div>
 
-      <div class="card no-print">
+      <div class="card no-print reveal" style="--reveal-delay:160ms">
         <h2>Histórico</h2>
         <div id="dre-history"></div>
       </div>
@@ -79,6 +79,7 @@
 
 <script src="assets/js/api.js"></script>
 <script src="assets/js/nav.js"></script>
+<script src="assets/js/motion.js"></script>
 <script src="assets/js/dre.js"></script>
 </body>
 </html>

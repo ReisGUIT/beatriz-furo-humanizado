@@ -15,7 +15,7 @@
         <div class="user-pill" id="user-pill"></div>
       </div>
 
-      <div class="card">
+      <div class="card reveal">
         <div class="field-row" style="margin:0 0 6px;">
           <div class="field" style="margin:0; max-width:160px;">
             <label for="sel-year">Ano</label>
@@ -28,7 +28,7 @@
         </div>
       </div>
 
-      <div class="card" id="goal-form-card">
+      <div class="card reveal" id="goal-form-card" style="--reveal-delay:90ms">
         <h2>Metas do mês (definidas pela administradora)</h2>
         <div id="goal-alert"></div>
         <form id="goal-form">
@@ -50,7 +50,7 @@
         </form>
       </div>
 
-      <div class="card">
+      <div class="card reveal" style="--reveal-delay:160ms">
         <h2>Meta × realizado</h2>
         <div id="progress-area"></div>
       </div>
@@ -59,6 +59,7 @@
 
 <script src="assets/js/api.js"></script>
 <script src="assets/js/nav.js"></script>
+<script src="assets/js/motion.js"></script>
 <script src="assets/js/metas.js"></script>
 </body>
 </html>

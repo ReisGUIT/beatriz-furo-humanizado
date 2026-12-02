@@ -21,7 +21,7 @@
   </div>
 
   <div class="page page-narrow">
-    <div class="card" id="lookup-card">
+    <div class="card reveal" id="lookup-card">
       <h2>Minha área</h2>
       <p class="muted small">Informe o telefone usado no agendamento e o código de acesso que você recebeu.</p>
       <div id="form-alert"></div>
@@ -39,14 +39,14 @@
     </div>
 
     <div id="result-area" class="hidden">
-      <div class="card">
+      <div class="card reveal">
         <div class="section-title">
           <h2 id="patient-greeting"></h2>
           <button class="btn btn-ghost btn-sm" id="exit-btn">Sair</button>
         </div>
         <a href="agendar.html" class="btn btn-accent">Agendar nova avaliação / retorno</a>
       </div>
-      <div class="card">
+      <div class="card reveal" style="--reveal-delay:90ms">
         <h3>Meu histórico</h3>
         <div id="history-list"></div>
       </div>
@@ -54,6 +54,7 @@
   </div>
 
 <script src="assets/js/api.js"></script>
+<script src="assets/js/motion.js"></script>
 <script src="assets/js/cliente.js"></script>
 </body>
 </html>

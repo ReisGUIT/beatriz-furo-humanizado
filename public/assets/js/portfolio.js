@@ -1,52 +1,137 @@
-(async function () {
-  const grid = document.getElementById('service-grid');
-  const loading = document.getElementById('services-loading');
-  try {
-    const { services } = await api.get('/services');
-    loading.remove();
-    if (!services.length) {
-      grid.innerHTML = '<div class="empty-state">Nenhum serviço publicado no momento.</div>';
-    } else {
-      grid.innerHTML = services
-        .map(
-          (s) => `
-        <div class="service-card">
-          <span class="service-category">${escapeHtml(s.category)}</span>
-          <h3>${escapeHtml(s.name)}</h3>
-          <p class="small">${escapeHtml(s.description || '')}</p>
-          <div class="meta">
-            <span>⏱ ${s.duration_min} min</span>
-            ${s.healing_time ? `<span>🩹 cicatriza em ${escapeHtml(s.healing_time)}</span>` : ''}
-          </div>
-          <div class="price">${formatCurrency(s.price_cents)}</div>
-          <a class="btn btn-primary btn-block" href="agendar.html?service=${s.id}">Agendar este serviço</a>
-        </div>`
-        )
-        .join('');
-    }
-  } catch (err) {
-    loading.textContent = 'Não foi possível carregar os serviços agora.';
+(function () {
+  // Fotos ilustrativas (banco de imagens gratuito, licença Unsplash —
+  // uso livre, inclusive comercial, sem necessidade de permissão).
+  // Mapeadas por nome de serviço, com fallback por categoria.
+  var IMAGE_BY_NAME = {
+    'Lóbulo': 'photo-1587337905415-bb0d87a75610',
+    'Hélix': 'photo-1713403857841-5f48144b2e08',
+    'Cartilagem (Tragus/Daith)': 'photo-1635488640163-e5f6782cda6e',
+    'Nostril': 'photo-1762337379880-399126a1d27c',
+    'Septo': 'photo-1634656883281-3a665dd2bb8a',
+    'Microdermal': 'photo-1704445010872-2faefdd733aa',
+    'Reavaliação / Retorno': 'photo-1688565631957-0306970fdd74',
+  };
+  var IMAGE_BY_CATEGORY = {
+    'Orelha': 'photo-1587337905415-bb0d87a75610',
+    'Nariz': 'photo-1634656883281-3a665dd2bb8a',
+    'Corpo': 'photo-1704445010872-2faefdd733aa',
+    'Acompanhamento': 'photo-1688565631957-0306970fdd74',
+  };
+  var FALLBACK_IMAGE = 'photo-1619203451989-53f6d2ca0e57';
+
+  function imageFor(service) {
+    var id = IMAGE_BY_NAME[service.name] || IMAGE_BY_CATEGORY[service.category] || FALLBACK_IMAGE;
+    return 'https://images.unsplash.com/' + id + '?fm=jpg&q=70&w=700&auto=format&fit=crop';
   }
 
-  const reviewGrid = document.getElementById('review-grid');
-  const reviewsEmpty = document.getElementById('reviews-empty');
-  try {
-    const { reviews } = await api.get('/reviews');
-    if (!reviews.length) {
-      reviewsEmpty.classList.remove('hidden');
-    } else {
-      reviewGrid.innerHTML = reviews
+  async function run() {
+    const grid = document.getElementById('service-grid');
+    const loading = document.getElementById('services-loading');
+    const chipsWrap = document.getElementById('filter-chips');
+    let allServices = [];
+
+    try {
+      const { services } = await api.get('/services');
+      loading.remove();
+      allServices = services || [];
+      if (!allServices.length) {
+        grid.innerHTML = '<div class="empty-state">Nenhum serviço publicado no momento.</div>';
+      } else {
+        renderServices(allServices);
+        renderChips(allServices);
+      }
+    } catch (err) {
+      loading.textContent = 'Não foi possível carregar os serviços agora.';
+    }
+
+    function renderServices(services) {
+      grid.innerHTML = services
         .map(
-          (r) => `
-        <div class="review-card">
-          <div class="stars">${'★'.repeat(r.rating)}${'☆'.repeat(5 - r.rating)}</div>
-          <p class="small">${escapeHtml(r.comment || '')}</p>
-          <p class="small muted" style="margin:0;">${escapeHtml(r.patient_name)}${r.service_name ? ` · ${escapeHtml(r.service_name)}` : ''}</p>
+          (s, i) => `
+        <div class="service-card" data-category="${escapeHtml(s.category)}" style="--reveal-delay:${i * 80}ms">
+          <div class="service-media">
+            <img src="${imageFor(s)}" alt="${escapeHtml(s.name)} — foto ilustrativa" loading="lazy" />
+          </div>
+          <div class="service-body">
+            <span class="service-category">${escapeHtml(s.category)}</span>
+            <h3>${escapeHtml(s.name)}</h3>
+            <p class="small">${escapeHtml(s.description || '')}</p>
+            <div class="meta">
+              <span>⏱ ${s.duration_min} min</span>
+              ${s.healing_time ? `<span>🩹 cicatriza em ${escapeHtml(s.healing_time)}</span>` : ''}
+            </div>
+            <div class="price">${formatCurrency(s.price_cents)}</div>
+            <a class="btn btn-primary btn-block" href="agendar.html?service=${s.id}">Agendar este serviço</a>
+          </div>
         </div>`
         )
         .join('');
+      if (window.motion) window.motion.refresh();
     }
-  } catch {
-    reviewsEmpty.classList.remove('hidden');
+
+    function renderChips(services) {
+      const categories = ['Todos'].concat(
+        Array.from(new Set(services.map((s) => s.category))).filter(Boolean)
+      );
+      chipsWrap.innerHTML = categories
+        .map(
+          (cat, i) =>
+            `<button type="button" class="filter-chip${i === 0 ? ' active' : ''}" data-filter="${escapeHtml(cat)}">${escapeHtml(cat)}</button>`
+        )
+        .join('');
+
+      chipsWrap.addEventListener('click', (ev) => {
+        const btn = ev.target.closest('.filter-chip');
+        if (!btn) return;
+        chipsWrap.querySelectorAll('.filter-chip').forEach((c) => c.classList.remove('active'));
+        btn.classList.add('active');
+        applyFilter(btn.getAttribute('data-filter'));
+      });
+    }
+
+    function applyFilter(category) {
+      const cards = grid.querySelectorAll('.service-card');
+      cards.forEach((card) => {
+        const show = category === 'Todos' || card.getAttribute('data-category') === category;
+        if (show) {
+          card.classList.remove('card-gone');
+          // force reflow so the removal of card-hidden transitions in
+          void card.offsetWidth;
+          card.classList.remove('card-hidden');
+        } else {
+          card.classList.add('card-hidden');
+          window.setTimeout(() => {
+            if (card.classList.contains('card-hidden')) card.classList.add('card-gone');
+          }, 240);
+        }
+      });
+    }
   }
+
+  run();
+
+  (async function reviews() {
+    const reviewGrid = document.getElementById('review-grid');
+    const reviewsEmpty = document.getElementById('reviews-empty');
+    try {
+      const { reviews } = await api.get('/reviews');
+      if (!reviews.length) {
+        reviewsEmpty.classList.remove('hidden');
+      } else {
+        reviewGrid.innerHTML = reviews
+          .map(
+            (r, i) => `
+          <div class="review-card reveal" style="--reveal-delay:${i * 90}ms">
+            <div class="stars">${'★'.repeat(r.rating)}${'☆'.repeat(5 - r.rating)}</div>
+            <p class="small">${escapeHtml(r.comment || '')}</p>
+            <p class="small muted" style="margin:0;">${escapeHtml(r.patient_name)}${r.service_name ? ` · ${escapeHtml(r.service_name)}` : ''}</p>
+          </div>`
+          )
+          .join('');
+        if (window.motion) window.motion.refresh();
+      }
+    } catch {
+      reviewsEmpty.classList.remove('hidden');
+    }
+  })();
 })();
