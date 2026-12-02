@@ -19,9 +19,13 @@
   };
   var FALLBACK_IMAGE = 'photo-1749027886921-606b713795a1';
 
+  // Ponto focal vertical (0 = topo, 1 = base) para fotos em que o furo fica fora do centro.
+  var FOCUS_Y = { 'photo-1603323226047-df6de54ddc13': 0.72 };
+
   function imageFor(service) {
     var id = IMAGE_BY_NAME[service.name] || IMAGE_BY_CATEGORY[service.category] || FALLBACK_IMAGE;
-    return 'https://images.unsplash.com/' + id + '?fm=jpg&q=70&w=700&auto=format&fit=crop';
+    var focus = FOCUS_Y[id] ? '&crop=focalpoint&fp-x=0.5&fp-y=' + FOCUS_Y[id] : '';
+    return 'https://images.unsplash.com/' + id + '?fm=jpg&q=70&w=700&h=520&auto=format&fit=crop' + focus;
   }
 
   async function run() {
