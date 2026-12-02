@@ -7,13 +7,13 @@
 // do site (--ease-out-expo / --ease-spring em styles.css).
 (function () {
   var RESULTS = [
-    { name: 'Lóbulo', id: 'photo-1704445010872-2faefdd733aa' },
-    { name: 'Hélix', id: 'photo-1762337379880-399126a1d27c' },
-    { name: 'Cartilagem', id: 'photo-1634656883281-3a665dd2bb8a' },
-    { name: 'Nostril', id: 'photo-1619203451989-53f6d2ca0e57' },
-    { name: 'Septo', id: 'photo-1714700513036-558227ceabc4' },
-    { name: 'Microdermal', id: 'photo-1688565631957-0306970fdd74' },
-    { name: 'Acompanhamento', id: 'photo-1762337379880-399126a1d27c' },
+    { name: 'Lóbulo', id: 'photo-1749027886921-606b713795a1' },
+    { name: 'Hélix', id: 'photo-1677913841864-bc638310381a' },
+    { name: 'Cartilagem', id: 'photo-1723986071829-42d53407ae38' },
+    { name: 'Nostril', id: 'photo-1710301443142-b9a3883a8b59' },
+    { name: 'Septo', id: 'photo-1603323226047-df6de54ddc13' },
+    { name: 'Microdermal', id: 'photo-1702034802346-1837090e3b30' },
+    { name: 'Acompanhamento', id: 'photo-1612225865069-66aff23a15ad' },
   ];
 
   function imgUrl(id, w) {
