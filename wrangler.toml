@@ -7,7 +7,7 @@ pages_build_output_dir = "public"
 [[d1_databases]]
 binding = "DB"
 database_name = "furo_humanizado_db"
-database_id = "COLOQUE_AQUI_O_DATABASE_ID"
+database_id = "38e4b8f7-d29e-4593-901d-69e2b8c2ce60"
 
 [vars]
 APP_ENV = "production"
